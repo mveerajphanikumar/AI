@@ -1,0 +1,96 @@
+import heapq
+from collections import deque
+
+graph = {
+    'A': [('B', 1), ('C', 4)],
+    'B': [('D', 2), ('E', 5)],
+    'C': [('F', 3)],
+    'D': [('G', 3)],
+    'E': [('G', 1)],
+    'F': [('G', 2)],
+    'G': []
+}
+
+
+def bfs(start, goal):
+    queue = deque([[start]])
+    visited = set()
+
+    while queue:
+        path = queue.popleft()
+        node = path[-1]
+
+        if node == goal:
+            return path
+
+        if node not in visited:
+            visited.add(node)
+
+            for neighbor, cost in graph[node]:
+                if neighbor not in visited:
+                    queue.append(path + [neighbor])
+
+    return None
+
+
+def dfs(start, goal):
+    stack = [[start]]
+    visited = set()
+
+    while stack:
+        path = stack.pop()
+        node = path[-1]
+
+        if node == goal:
+            return path
+
+        if node not in visited:
+            visited.add(node)
+
+            for neighbor, cost in reversed(graph[node]):
+                if neighbor not in visited:
+                    stack.append(path + [neighbor])
+
+    return None
+
+
+def uniform_cost_search(start, goal):
+    priority_queue = [(0, [start])]
+    best_cost = {start: 0}
+
+    while priority_queue:
+        cost, path = heapq.heappop(priority_queue)
+        node = path[-1]
+
+        if node == goal:
+            return path, cost
+
+        if cost > best_cost[node]:
+            continue
+
+        for neighbor, edge_cost in graph[node]:
+            new_cost = cost + edge_cost
+
+            if new_cost < best_cost.get(neighbor, float('inf')):
+                best_cost[neighbor] = new_cost
+                heapq.heappush(
+                    priority_queue,
+                    (new_cost, path + [neighbor])
+                )
+
+    return None, float('inf')
+
+
+start = 'A'
+goal = 'G'
+
+print("Breadth First Search:")
+print("Path:", bfs(start, goal))
+
+print("\nDepth First Search:")
+print("Path:", dfs(start, goal))
+
+print("\nUniform Cost Search:")
+path, cost = uniform_cost_search(start, goal)
+print("Path:", path)
+print("Total Cost:", cost)
