@@ -1,0 +1,58 @@
+class VacuumCleaner:
+    def __init__(self):
+        self.rooms = {
+            "A": "Dirty",
+            "B": "Dirty"
+        }
+        self.current_location = "A"
+
+    def display(self):
+        print("\nCurrent Environment:")
+        print(self.rooms)
+
+    def simple_reflex_agent(self):
+        print("\n--- Simple Reflex Agent ---")
+
+        for room in ["A", "B"]:
+            self.current_location = room
+
+            if self.rooms[room] == "Dirty":
+                print(f"Room {room} is Dirty. Cleaning...")
+                self.rooms[room] = "Clean"
+            else:
+                print(f"Room {room} is already Clean.")
+
+        print("Simple Reflex Agent completed cleaning.")
+
+    def goal_based_agent(self):
+        print("\n--- Goal-Based Agent ---")
+
+        goal = "All rooms Clean"
+
+        while any(status == "Dirty" for status in self.rooms.values()):
+            if self.rooms[self.current_location] == "Dirty":
+                print(f"Cleaning Room {self.current_location}")
+                self.rooms[self.current_location] = "Clean"
+
+            if self.current_location == "A":
+                self.current_location = "B"
+            else:
+                self.current_location = "A"
+
+        print("Goal Achieved:", goal)
+
+
+agent = VacuumCleaner()
+
+agent.display()
+
+agent.simple_reflex_agent()
+
+agent.display()
+
+agent.rooms = {"A": "Dirty", "B": "Dirty"}
+agent.current_location = "A"
+
+agent.goal_based_agent()
+
+agent.display()
